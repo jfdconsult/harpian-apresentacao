@@ -207,11 +207,18 @@
     const ovl = document.createElement("div"); ovl.id = "ovl"; ovl.hidden = true; ovl.setAttribute("role", "dialog"); ovl.setAttribute("aria-modal", "true"); ovl.setAttribute("aria-label", L.overlayAria);
     document.body.appendChild(ovl);
     let gatilho = null, fr = null;
-    const abre = (k, el) => {
-      gatilho = el; ovl.innerHTML = ""; fr = document.createElement("iframe"); fr.title = L.frameTitle;
+    const carregaDeck = (k) => {
+      ovl.innerHTML = ""; fr = document.createElement("iframe"); fr.title = L.frameTitle;
       fr.src = `${deckPath}?t=${encodeURIComponent(k)}&voltar=${encodeURIComponent(B.name)}&lang=${encodeURIComponent(I.lang)}`;
       fr.addEventListener("load", () => { try { fr.contentWindow.focus(); } catch (e) {} });
-      ovl.appendChild(fr); ovl.hidden = false; document.documentElement.classList.add("ovl-on");
+      ovl.appendChild(fr);
+    };
+    const abre = (k, el) => {
+      gatilho = el; ovl.hidden = false; document.documentElement.classList.add("ovl-on");
+      if (k !== "visao") { carregaDeck(k); return; }
+      ovl.innerHTML = `<div class="presentation-intro" role="document"><button type="button" class="presentation-close" aria-label="Fechar">×</button><div class="presentation-kicker">Antes do roteiro técnico</div><h2>De uma vez só, a empresa passa a ter uma solução completa no exterior.</h2><p class="presentation-lead">A Alta Vista passa a ter um produto próprio, uma arquitetura patrimonial e uma operação de gestão que pode trabalhar junto com o time de asset allocation.</p><div class="presentation-benefits"><div><b>Produto próprio</b><span>Nota estruturada com o nome da empresa, listada no exterior.</span></div><div><b>Proteção patrimonial</b><span>Emissão, custódia, execução, gestão e acompanhamento separados.</span></div><div><b>Diferimento e sucessão</b><span>Instrumento mais simples de organizar e transferir.</span></div><div><b>Liquidez e preço</b><span>Listagem, liquidez operacional e preço diário na Bloomberg.</span></div><div><b>Gestão compartilhada</b><span>A Harpian trabalha com a equipe atual, construindo estratégias a quatro mãos.</span></div><div><b>Estratégias e modelos</b><span>Modelos próprios, metodologia registrada e decisão rastreável.</span></div><div><b>Relatórios</b><span>Relatórios do portfólio adaptáveis à marca do escritório.</span></div><div><b>Acompanhamento</b><span>Terminal, metodologia, posições, decisões e riscos visíveis.</span></div></div><div class="presentation-result"><strong>O resultado</strong><span>um produto exclusivo, uma arquitetura patrimonial e uma camada completa de gestão e transparência.</span></div><p class="presentation-disclaimer">Tese comercial sujeita à validação jurídica, tributária, regulatória e de compliance em cada jurisdição. Não é promessa de resultado, liquidez ou tratamento fiscal.</p><button type="button" class="btn presentation-continue">Ver as cinco camadas <span aria-hidden="true">→</span></button></div>`;
+      ovl.querySelector(".presentation-close").onclick = fecha;
+      ovl.querySelector(".presentation-continue").onclick = () => carregaDeck("visao");
     };
     const fecha = () => { if (ovl.hidden) return; ovl.hidden = true; ovl.innerHTML = ""; fr = null; document.documentElement.classList.remove("ovl-on"); gatilho && gatilho.focus({ preventScroll: true }); };
     document.addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (b) abre(b.dataset.i, b); });

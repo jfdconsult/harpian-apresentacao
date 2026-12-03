@@ -25,7 +25,7 @@
       var l = p.get("lang") || (window.BRAND && window.BRAND.lang) || "pt";
       if (["pt", "en", "es"].indexOf(l) < 0) l = "pt";
       document.getElementById("skip").textContent = skip[l];
-      load("i18n/" + l + ".js", function () { load("page.js"); });
+      load("i18n/" + l + ".js", function () { load("page.js?v=2"); });
     });
   })();
 </script>
