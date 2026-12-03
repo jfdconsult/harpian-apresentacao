@@ -6,6 +6,7 @@ window.I18N = {
     nav: "Principal", activeItem: "{nome} USA", activeShort: "USA",
     heroBtn1: "Descobrir meu perfil", heroBtn2: "Ver as estratégias",
     estr: { eyebrow: "Três portfólios, uma combinação para cada cliente", title: "Três portfólios que se combinam para o seu número de risco.", sub: "Cada portfólio pode ser investido isoladamente ou combinado com os demais. Faça o scanner e o teste do seu Risk Number para descobrir a combinação adequada ao seu perfil." },
+    metas: { eyebrow: "Sua meta financeira", title: "Defina o investimento, o prazo e o resultado esperado.", sub: "Depois de descobrir seu Risk Number, simule quanto vai investir, por quanto tempo e qual saldo espera alcançar. A taxa anualizada ajuda a calibrar a combinação de portfólios.", initial: "Quanto você vai investir?", horizon: "Horizonte de investimento", target: "Qual saldo você espera alcançar?", returnLabel: "Taxa interna de retorno anualizada", returnNote: "Referência matemática para calibrar os portfólios; não é promessa de rentabilidade." },
     card: { goal: "Objetivo líquido de referência", vol: "Volatilidade", risk: "Número de risco", pick: "Quero esta estratégia" },
     info: { gestaoCard: "Entender como esta estratégia é gerida", vol: "Entender por que a carteira rotaciona", perfis: "Ver os portfólios por perfil", gestao: "Ver a gestão por dentro",
             arq: "Ver a arquitetura da nota", deposito: "Ver como o dinheiro entra e quem faz o quê", terminal: "Ver o que o escritório acompanha" },

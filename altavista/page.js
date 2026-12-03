@@ -88,19 +88,6 @@
     <p class="sub">${esc(L.estr.sub)}</p>
     <div class="cards">${cards}</div>
   </div></section>
-  ${bloco("gestao", K.gestao, "gestao", L.info.gestao)}
-  ${bloco("nota", K.nota, "arquitetura", L.info.arq)}
-
-  <section id="como"><div class="wrap reveal">
-    <p class="eyebrow">${esc(L.como.eyebrow)}</p>
-    <div class="hrow"><h2>${esc(L.como.title)}</h2>${info("deposito", L.info.deposito)}</div>
-    <div class="steps" style="margin-top:28px">
-      <div><h3>${esc(L.como.s1[0])}</h3><p>${esc(L.como.s1[1])}</p></div>
-      <div><h3>${esc(L.como.s2[0])}</h3><p>${esc(L.como.s2[1])}</p></div>
-      <div><div class="trow"><h3>${esc(L.como.s3[0])}</h3>${info("terminal", L.info.terminal, "sm")}</div><p>${esc(L.como.s3[1])}</p></div>
-    </div>
-  </div></section>
-
   <section id="perfil"><div class="wrap reveal">
     <div class="risk">
       <div><p class="eyebrow">${esc(L.risk.eyebrow)}</p>
@@ -110,6 +97,18 @@
         <p class="consent">${esc(L.risk.consent)}</p>
       </div>
       ${qr}
+    </div>
+  </div></section>
+
+  <section id="metas"><div class="wrap reveal">
+    <p class="eyebrow">${esc((L.metas || {}).eyebrow || "Sua meta financeira")}</p>
+    <h2>${esc((L.metas || {}).title || "Defina o investimento, o prazo e o resultado esperado.")}</h2>
+    <p class="sub">${esc((L.metas || {}).sub || "Com seu Risk Number em mãos, simule a meta para calibrar a combinação de portfólios.")}</p>
+    <div class="goal-panel">
+      <label>${esc((L.metas || {}).initial || "Quanto você vai investir?")}<input id="goal-initial" type="number" min="0" step="1000" value="100000" inputmode="decimal"></label>
+      <div class="goal-field"><span class="goal-label">${esc((L.metas || {}).horizon || "Horizonte")}</span><div class="goal-horizons" role="group" aria-label="Horizonte de investimento"><button type="button" class="horizon-btn" data-horizon="3">3 anos</button><button type="button" class="horizon-btn active" data-horizon="5">5 anos</button><button type="button" class="horizon-btn" data-horizon="10">10 anos</button></div></div>
+      <label>${esc((L.metas || {}).target || "Resultado esperado ao final")}<input id="goal-target" type="number" min="0" step="1000" value="150000" inputmode="decimal"></label>
+      <div class="goal-result"><small>${esc((L.metas || {}).returnLabel || "Taxa interna de retorno anualizada")}</small><strong id="goal-return">—</strong><span>${esc((L.metas || {}).returnNote || "Referência matemática para calibrar os portfólios; não é promessa de rentabilidade.")}</span></div>
     </div>
   </div></section>
 
@@ -200,6 +199,11 @@
   const calc = () => { $("#a-pct-out").textContent = $("#a-pct").value + "%"; $("#a-val").textContent = fmt(($("#a-pat").value || 0) * $("#a-pct").value / 100); };
   $("#a-pat").oninput = calc; $("#a-pct").oninput = calc; calc();
   $("#r-pct").oninput = () => ($("#r-out").textContent = $("#r-pct").value + "%");
+  const goalInitial = $("#goal-initial"), goalTarget = $("#goal-target"), goalReturn = $("#goal-return"), horizonBtns = [...document.querySelectorAll("[data-horizon]")];
+  let goalHorizon = 5;
+  const calcGoal = () => { const initial = Number(goalInitial.value), target = Number(goalTarget.value); const annual = initial > 0 && target >= 0 ? Math.pow(target / initial, 1 / goalHorizon) - 1 : NaN; goalReturn.textContent = Number.isFinite(annual) ? (annual * 100).toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "% a.a." : "—"; };
+  horizonBtns.forEach((b) => (b.onclick = () => { goalHorizon = Number(b.dataset.horizon); horizonBtns.forEach((x) => x.classList.toggle("active", x === b)); calcGoal(); }));
+  goalInitial.oninput = calcGoal; goalTarget.oninput = calcGoal; calcGoal();
   document.querySelectorAll("form.panel").forEach((f) => (f.onsubmit = (e) => { e.preventDefault(); say(A.toast); }));
   $("#go-adv").onclick = () => { show("comprar"); $("#agir").scrollIntoView({ behavior: "smooth" }); };
   // caixa da apresentação: o "i" abre a apresentação por cima do site (o site fica como estava: rolagem e formulários); ela avisa quando é para voltar
@@ -216,7 +220,7 @@
     const abre = (k, el) => {
       gatilho = el; ovl.hidden = false; document.documentElement.classList.add("ovl-on");
       if (k !== "visao") { carregaDeck(k); return; }
-      ovl.innerHTML = `<div class="presentation-intro" role="document"><button type="button" class="presentation-close" aria-label="Fechar">×</button><div class="presentation-kicker">Antes do roteiro técnico</div><h2>De uma vez só, a empresa passa a ter uma solução completa no exterior.</h2><p class="presentation-lead">A Alta Vista passa a ter um produto próprio, uma arquitetura patrimonial e uma operação de gestão que pode trabalhar junto com o time de asset allocation.</p><div class="presentation-benefits"><div><b>Produto próprio</b><span>Nota estruturada com o nome da empresa, listada no exterior.</span></div><div><b>Proteção patrimonial</b><span>Emissão, custódia, execução, gestão e acompanhamento separados.</span></div><div><b>Diferimento e sucessão</b><span>Instrumento mais simples de organizar e transferir.</span></div><div><b>Liquidez e preço</b><span>Listagem, liquidez operacional e preço diário na Bloomberg.</span></div><div><b>Gestão compartilhada</b><span>A Harpian trabalha com a equipe atual, construindo estratégias a quatro mãos.</span></div><div><b>Estratégias e modelos</b><span>Modelos próprios, metodologia registrada e decisão rastreável.</span></div><div><b>Relatórios</b><span>Relatórios do portfólio adaptáveis à marca do escritório.</span></div><div><b>Acompanhamento</b><span>Terminal, metodologia, posições, decisões e riscos visíveis.</span></div></div><div class="presentation-result"><strong>O resultado</strong><span>um produto exclusivo, uma arquitetura patrimonial e uma camada completa de gestão e transparência.</span></div><p class="presentation-disclaimer">Tese comercial sujeita à validação jurídica, tributária, regulatória e de compliance em cada jurisdição. Não é promessa de resultado, liquidez ou tratamento fiscal.</p><button type="button" class="btn presentation-continue">Ver as cinco camadas <span aria-hidden="true">→</span></button></div>`;
+      ovl.innerHTML = `<div class="presentation-intro" role="document"><button type="button" class="presentation-close" aria-label="Fechar">×</button><div class="presentation-kicker">Antes do roteiro técnico</div><h2><span>De uma vez só,</span><span>a empresa passa a ter uma</span><span>solução completa no exterior.</span></h2><p class="presentation-lead">A Alta Vista passa a ter um produto próprio, uma arquitetura patrimonial e uma operação de gestão que pode trabalhar junto com o time de asset allocation.</p><div class="presentation-benefits"><div><b>Produto próprio</b><span>Nota estruturada com o nome da empresa, listada no exterior.</span></div><div><b>Proteção patrimonial</b><span>Emissão, custódia, execução, gestão e acompanhamento separados.</span></div><div><b>Diferimento e sucessão</b><span>Instrumento mais simples de organizar e transferir.</span></div><div><b>Liquidez e preço</b><span>Listagem, liquidez operacional e preço diário na Bloomberg.</span></div><div><b>Gestão compartilhada</b><span>A Harpian trabalha com a equipe atual, construindo estratégias a quatro mãos.</span></div><div><b>Estratégias e modelos</b><span>Modelos próprios, metodologia registrada e decisão rastreável.</span></div><div><b>Relatórios</b><span>Relatórios do portfólio adaptáveis à marca do escritório.</span></div><div><b>Acompanhamento</b><span>Terminal, metodologia, posições, decisões e riscos visíveis.</span></div></div><div class="presentation-result"><strong>O resultado</strong><span>um produto exclusivo, uma arquitetura patrimonial e uma camada completa de gestão e transparência.</span></div><p class="presentation-disclaimer">Tese comercial sujeita à validação jurídica, tributária, regulatória e de compliance em cada jurisdição. Não é promessa de resultado, liquidez ou tratamento fiscal.</p><button type="button" class="btn presentation-continue">Ver as cinco camadas <span aria-hidden="true">→</span></button></div>`;
       ovl.querySelector(".presentation-close").onclick = fecha;
       ovl.querySelector(".presentation-continue").onclick = () => carregaDeck("visao");
     };
