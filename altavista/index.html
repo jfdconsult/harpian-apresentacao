@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Investimentos nos EUA</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Ir ao conteúdo</a>
+<header class="site" id="hdr"></header>
+<main id="main"></main>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script>
+  // Cliente pela URL: index.html?brand=<slug>  (padrão: altavista). Idioma: ?lang=pt|en|es (padrão: o da marca, senão pt).
+  // Só letras minúsculas, números e hífen no slug; só pt/en/es no idioma.
+  (function () {
+    var p = new URLSearchParams(location.search), q = p.get("brand") || "altavista";
+    if (!/^[a-z0-9-]{1,40}$/.test(q)) q = "altavista";
+    function load(src, next) { var s = document.createElement("script"); s.src = src; s.onload = next; s.onerror = function () { document.body.insertAdjacentHTML("afterbegin", "<p style='padding:80px 24px;color:#fff'>Not found / Não encontrado: " + src + "</p>"); }; document.body.appendChild(s); }
+    var skip = { pt: "Ir ao conteúdo", en: "Skip to content", es: "Ir al contenido" };
+    load("brands/" + q + "/brand.js", function () {
+      var l = p.get("lang") || (window.BRAND && window.BRAND.lang) || "pt";
+      if (["pt", "en", "es"].indexOf(l) < 0) l = "pt";
+      document.getElementById("skip").textContent = skip[l];
+      load("i18n/" + l + ".js", function () { load("page.js"); });
+    });
+  })();
+</script>
+</body>
+</html>
