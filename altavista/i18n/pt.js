@@ -5,8 +5,8 @@ window.I18N = {
   ui: {
     nav: "Principal", activeItem: "{nome} USA", activeShort: "USA",
     heroBtn1: "Descobrir meu perfil", heroBtn2: "Ver as estratégias",
-    estr: { eyebrow: "Três estratégias, três perfis", title: "Escolha quanto risco faz sentido para você.", sub: "Da proteção em renda fixa ao crescimento em ações, todas em dólar e com objetivos líquidos de taxas." },
-    card: { goal: "Objetivo líquido de referência", vol: "Volatilidade", pick: "Quero esta estratégia" },
+    estr: { eyebrow: "Três portfólios, uma combinação para cada cliente", title: "Três portfólios que se combinam para o seu número de risco.", sub: "Cada portfólio pode ser investido isoladamente ou combinado com os demais. Faça o scanner e o teste do seu Risk Number para descobrir a combinação adequada ao seu perfil." },
+    card: { goal: "Objetivo líquido de referência", vol: "Volatilidade", risk: "Número de risco", pick: "Quero esta estratégia" },
     info: { gestaoCard: "Entender como esta estratégia é gerida", vol: "Entender por que a carteira rotaciona", perfis: "Ver os portfólios por perfil", gestao: "Ver a gestão por dentro",
             arq: "Ver a arquitetura da nota", deposito: "Ver como o dinheiro entra e quem faz o quê", terminal: "Ver o que o escritório acompanha" },
     como: { eyebrow: "Como funciona", title: "Do seu perfil ao investimento, em três passos.",
@@ -36,9 +36,9 @@ window.I18N = {
     advisorLabel: "seu advisor {nome}",
     hero: { title: "Seu patrimônio também em dólar, com a assinatura da {nome}.", lead: "Três estratégias americanas, desenhadas para cada perfil, acompanhadas pelo seu advisor {nome}." },
     products: [
-      { id: "fi", name: "{nome} US Fixed Income", profile: "Conservador", invests: "Treasuries, bonds e ETFs de renda fixa, inclusive de outros países.", goal: "Treasury + 2 a 3 p.p.", vol: 1, volLabel: "Muito baixa", volNote: null },
-      { id: "etf", name: "{nome} US ETFs", profile: "Moderado", invests: "Estratégias setoriais com ETFs temáticos, com rotação entre setores.", goal: "Em torno de 8 a 10% ao ano", vol: 2, volLabel: "Baixa", volNote: "Objetivo: volatilidade bem menor que a de um ETF do S&P 500." },
-      { id: "stk", name: "{nome} US Stocks", profile: "Arrojado", invests: "Ações americanas selecionadas, com rotação ativa das posições.", goal: "S&P 500 + 5 p.p.", vol: 4, volLabel: "Média-alta", volNote: "Objetivo: volatilidade menor que a do S&P 500." }
+      { id: "fi", name: "{nome} US Fixed Income", profile: "Conservador", invests: "Treasuries, bonds e ETFs de renda fixa, inclusive de outros países.", goal: "Treasury + 2 a 3 p.p.", vol: 1, volLabel: "Muito baixa", risk: 28, volNote: null },
+      { id: "etf", name: "{nome} US ETFs", profile: "Moderado", invests: "Estratégias setoriais com ETFs temáticos, com rotação entre setores.", goal: "Em torno de 8 a 10% ao ano", vol: 2, volLabel: "Baixa", risk: 35, volNote: "Objetivo: volatilidade bem menor que a de um ETF do S&P 500." },
+      { id: "stk", name: "{nome} US Stocks", profile: "Arrojado", invests: "Ações americanas selecionadas, com rotação ativa das posições.", goal: "S&P 500 + 5 p.p.", vol: 4, volLabel: "Média-alta", risk: 52, volNote: "Objetivo: volatilidade menor que a do S&P 500." }
     ],
     gestao: { eyebrow: "Como a gestão decide", title: "A carteira rotaciona entre ataque e defesa, com o gestor no comando.",
       sub: "É essa rotação que busca reduzir a volatilidade em relação ao mercado. A máquina lê os dados; a decisão final é do gestor e fica registrada.",

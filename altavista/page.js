@@ -56,7 +56,7 @@
       <div class="trow"><h3>${esc(p.name)}</h3>${info("gestao", L.info.gestaoCard)}</div>
       <p>${esc(p.invests)}</p>
       <div class="kv"><small>${esc(L.card.goal)}</small><strong>${esc(p.goal)}</strong></div>
-      <div class="kv"><small>${esc(L.card.vol)} ${info("volatilidade", L.info.vol, "sm")}</small>${meter(p.vol)}<strong>${esc(p.volLabel)}</strong>${p.volNote ? `<p class="vnote">${esc(p.volNote)}</p>` : ""}</div>
+      <div class="kv"><small>${esc(L.card.vol)} ${info("volatilidade", L.info.vol, "sm")}</small>${meter(p.vol)}<strong>${esc(p.volLabel)}</strong><span class="risk-number"><span>${esc(L.card.risk)}:</span> <b class="risk-value risk-${esc(p.risk)}">${esc(p.risk)}</b></span>${p.volNote ? `<p class="vnote">${esc(p.volNote)}</p>` : ""}</div>
       <button class="btn" data-pick="${p.id}">${esc(L.card.pick)}</button>
     </article>`).join("");
   // seções de conteúdo (gestão e nota), do arquivo de idioma; só aparecem se existirem

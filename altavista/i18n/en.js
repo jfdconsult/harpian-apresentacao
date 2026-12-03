@@ -6,8 +6,8 @@ window.I18N = {
   ui: {
     nav: "Main", activeItem: "{nome} USA", activeShort: "USA",
     heroBtn1: "Discover my profile", heroBtn2: "See the strategies",
-    estr: { eyebrow: "Three strategies, three profiles", title: "Choose how much risk makes sense for you.", sub: "From fixed-income protection to equity growth, all in dollars, with objectives net of fees." },
-    card: { goal: "Reference net objective", vol: "Volatility", pick: "I want this strategy" },
+    estr: { eyebrow: "Three portfolios, one combination for each client", title: "Three portfolios that combine for your risk number.", sub: "Each portfolio can be invested on its own or combined with the others. Take the Risk Number scan and test to discover the combination that fits your profile." },
+    card: { goal: "Reference net objective", vol: "Volatility", risk: "Risk number", pick: "I want this strategy" },
     info: { gestaoCard: "Understand how this strategy is managed", vol: "Understand why the portfolio rotates", perfis: "See the portfolios by profile", gestao: "See the management inside",
             arq: "See the note's architecture", deposito: "See how money flows in and who does what", terminal: "See what the firm monitors" },
     como: { eyebrow: "How it works", title: "From your profile to your investment, in three steps.",
@@ -37,9 +37,9 @@ window.I18N = {
     advisorLabel: "your {nome} advisor",
     hero: { title: "Your wealth in dollars too, with the {nome} signature.", lead: "Three U.S. strategies, designed for each profile, followed by your {nome} advisor." },
     products: [
-      { id: "fi", name: "{nome} US Fixed Income", profile: "Conservative", invests: "Treasuries, bonds and fixed-income ETFs, including from other countries.", goal: "Treasury + 2 to 3 p.p.", vol: 1, volLabel: "Very low", volNote: null },
-      { id: "etf", name: "{nome} US ETFs", profile: "Moderate", invests: "Sector strategies with thematic ETFs, rotating across sectors.", goal: "Around 8% to 10% per year", vol: 2, volLabel: "Low", volNote: "Objective: volatility well below that of an S&P 500 ETF." },
-      { id: "stk", name: "{nome} US Stocks", profile: "Aggressive", invests: "Selected U.S. stocks, with active rotation of positions.", goal: "S&P 500 + 5 p.p.", vol: 4, volLabel: "Medium-high", volNote: "Objective: volatility below that of the S&P 500." }
+      { id: "fi", name: "{nome} US Fixed Income", profile: "Conservative", invests: "Treasuries, bonds and fixed-income ETFs, including from other countries.", goal: "Treasury + 2 to 3 p.p.", vol: 1, volLabel: "Very low", risk: 28, volNote: null },
+      { id: "etf", name: "{nome} US ETFs", profile: "Moderate", invests: "Sector strategies with thematic ETFs, rotating across sectors.", goal: "Around 8% to 10% per year", vol: 2, volLabel: "Low", risk: 35, volNote: "Objective: volatility well below that of an S&P 500 ETF." },
+      { id: "stk", name: "{nome} US Stocks", profile: "Aggressive", invests: "Selected U.S. stocks, with active rotation of positions.", goal: "S&P 500 + 5 p.p.", vol: 4, volLabel: "Medium-high", risk: 52, volNote: "Objective: volatility below that of the S&P 500." }
     ],
     gestao: { eyebrow: "How management decides", title: "The portfolio rotates between offense and defense, with the manager in command.",
       sub: "This rotation is what seeks to reduce volatility relative to the market. The machine reads the data; the final decision is the manager's and is recorded.",
